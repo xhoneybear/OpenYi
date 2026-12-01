@@ -50,7 +50,6 @@ import com.composables.icons.materialsymbols.roundedfilled.Wifi
 enum class Step {
     WELCOME,
     CONNECT,
-    EXTRA,
     FINISH;
 
     fun prev(): Step? =
@@ -333,102 +332,6 @@ fun Intro(
                                         )
                                     }
                                 }
-                            }
-                        )
-                    }
-                    Step.EXTRA -> {
-                        Panel(
-                            icon = MaterialSymbols.RoundedFilled.Add_a_photo,
-                            title = "Your camera can do more",
-                            content = {
-                                var telnetStatus: Boolean? = null
-
-                                var statusTitle =
-                                    if (telnetStatus == null) {
-                                        "Test telnet connection"
-                                    } else if (telnetStatus) {
-                                        "Telnet accessible!"
-                                    } else {
-                                        "Telnet is not available."
-                                    }
-                                var statusDescription =
-                                    if (telnetStatus == null) {
-                                        "Press the button below to check the connection."
-                                    } else if (telnetStatus) {
-                                        "Telnet is open at port 23. You can access advanced settings."
-                                    } else {
-                                        "Make sure that you have completed all the steps."
-                                    }
-                                var statusColor =
-                                    if (telnetStatus == null) {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                    } else if (telnetStatus) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.error
-                                    }
-                                var statusBackgroundColor =
-                                    if (telnetStatus == null) {
-                                        MaterialTheme.colorScheme.surfaceVariant
-                                    } else if (telnetStatus) {
-                                        MaterialTheme.colorScheme.primaryContainer
-                                    } else {
-                                        MaterialTheme.colorScheme.errorContainer
-                                    }
-
-                                IntroText("Yi Action Camera has a lot of advanced features available, such as configurable exposure, denoising, button bindings, and more.")
-                                IntroText("This app supports these features, But you need to create an empty file on the camera's SD card.")
-                                IntroText("The file must be named 'enable_info_display.script' and placed in the root of the SD card. You need to restart your camera after creating the file.")
-                                IntroText("The app will scan your camera's telnet port to enable advanced settings section.")
-
-                                Column(
-                                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    modifier = Modifier
-                                        .background(
-                                            color = statusBackgroundColor,
-                                            shape = MaterialTheme.shapes.medium
-                                        )
-                                        .border(
-                                            width = 1.dp,
-                                            color = statusColor,
-                                            shape = MaterialTheme.shapes.medium
-                                        )
-                                        .padding(16.dp)
-                                ) {
-                                    Text(
-                                        text = statusTitle,
-                                        color = statusColor,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        textAlign = TextAlign.Center
-                                    )
-                                    Text(
-                                        text = statusDescription,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        textAlign = TextAlign.Center
-                                    )
-                                    Button(
-                                        onClick = {
-                                            // Handle connection test
-                                        }
-                                    ) {
-                                        Icon(
-                                            imageVector = MaterialSymbols.RoundedFilled.Sensors,
-                                            contentDescription = null,
-                                            modifier = Modifier
-                                                .size(28.dp)
-                                                .padding(end = 8.dp)
-                                        )
-                                        Text(
-                                            if (telnetStatus == null) {
-                                                "Test connection"
-                                            } else {
-                                                "Check again"
-                                            }
-                                        )
-                                    }
-                                }
-                                
                             }
                         )
                     }
