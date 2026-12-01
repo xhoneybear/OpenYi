@@ -123,7 +123,7 @@ fun getGalleryItems(): Map<String, String> {
                             }
                         }
                     }
-                }
+                }.entries.reversed().associate { it.toPair() }
             }
         } catch (e: CancellationException) {
             throw e
